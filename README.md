@@ -6,6 +6,8 @@
 
 **HireMe! Mobile** is a mobile-first Progressive Web App (PWA) for **iOS** and **Android** built with **React 19 + TypeScript + Vite + Material UI v9**. It connects directly to any existing self-hosted [HireMe-Backend](https://github.com/HireMeOrganisation/HireMe-Backend) instance — with zero App Store review, zero Apple Developer Program fees, and zero native SDK dependencies.
 
+**Hosted app:** [https://hiremeorganisation.github.io/HireMe-Mobile/](https://hiremeorganisation.github.io/HireMe-Mobile/) — open it on your phone to install. It is linked from the [HireMe! landing page](https://hiremeorganisation.github.io/) and the Home page of the [web app](https://github.com/HireMeOrganisation/HireMe-Frontend).
+
 ---
 
 ## Features
@@ -25,13 +27,13 @@
 ## Installing on Your Phone (No App Store Needed)
 
 ### iPhone / iPad (iOS Safari)
-1. Open the hosted HireMe! Mobile URL in **Safari**.
+1. Open [HireMe! Mobile](https://hiremeorganisation.github.io/HireMe-Mobile/) in **Safari**.
 2. Tap the **Share** button at the bottom of Safari.
 3. Tap **Add to Home Screen** → **Add**.
 4. Launch **HireMe!** from your Home Screen in standalone full-screen mode.
 
 ### Android (Chrome / Edge / Brave)
-1. Open the hosted HireMe! Mobile URL in **Chrome** (or Edge/Brave).
+1. Open [HireMe! Mobile](https://hiremeorganisation.github.io/HireMe-Mobile/) in **Chrome** (or Edge/Brave).
 2. Tap **Install App** inside **More → Install on Phone** (or open the browser menu `⋮` → **Install app**).
 3. Once installed, you can share job URLs directly from LinkedIn, Indeed, or your browser into **HireMe!** via Android's Share Sheet.
 
@@ -71,7 +73,7 @@ To pre-configure a default backend API URL on first launch (users can still swit
 VITE_DEFAULT_SERVER_URL=https://hireme.anims.club npm run build
 ```
 
-A GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) is included to automatically build and publish the PWA to **GitHub Pages** on pushes to `master`.
+A GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) automatically builds and publishes the PWA to **GitHub Pages** on pushes to `master`, at [https://hiremeorganisation.github.io/HireMe-Mobile/](https://hiremeorganisation.github.io/HireMe-Mobile/). For a fork, enable **Pages** with **Source: GitHub Actions** in the repository settings; the optional `VITE_DEFAULT_SERVER_URL` and `VITE_DEFAULT_SERVER_LABEL` repository variables pre-configure a default instance.
 
 ### Regenerating the Typed API Client
 
