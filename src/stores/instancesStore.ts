@@ -32,12 +32,37 @@ interface PersistedState {
   activeInstanceId: string | null;
 }
 
+const buildDefaultPersisted = (): PersistedState => {
+  const defaultUrl = normalizeServerUrl(
+    import.meta.env.VITE_DEFAULT_SERVER_URL ?? "",
+  );
+  if (!defaultUrl) {
+    return { instances: [], activeInstanceId: null };
+  }
+  const defaultLabel =
+    (import.meta.env.VITE_DEFAULT_SERVER_LABEL ?? "").trim() ||
+    getHostLabel(defaultUrl);
+  const instance: SavedInstance = {
+    id: "default-server",
+    url: defaultUrl,
+    label: defaultLabel,
+    token: null,
+    username: null,
+    email: null,
+    userId: null,
+    isOp: false,
+    lastUsedAt: new Date().toISOString(),
+  };
+  return { instances: [instance], activeInstanceId: instance.id };
+};
+
 const loadPersisted = (): PersistedState => {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { instances: [], activeInstanceId: null };
+    if (!raw) return buildDefaultPersisted();
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
     const instances = Array.isArray(parsed.instances) ? parsed.instances : [];
+    if (instances.length === 0) return buildDefaultPersisted();
     const activeInstanceId =
       typeof parsed.activeInstanceId === "string" &&
       instances.some((i) => i.id === parsed.activeInstanceId)
@@ -45,7 +70,7 @@ const loadPersisted = (): PersistedState => {
         : (instances[0]?.id ?? null);
     return { instances, activeInstanceId };
   } catch {
-    return { instances: [], activeInstanceId: null };
+    return buildDefaultPersisted();
   }
 };
 

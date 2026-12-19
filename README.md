@@ -65,6 +65,12 @@ npm run build
 npm run preview
 ```
 
+To pre-configure a default backend API URL on first launch (users can still switch servers anytime):
+
+```bash
+VITE_DEFAULT_SERVER_URL=https://hireme.anims.club npm run build
+```
+
 A GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) is included to automatically build and publish the PWA to **GitHub Pages** on pushes to `master`.
 
 ### Regenerating the Typed API Client
