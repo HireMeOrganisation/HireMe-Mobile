@@ -214,8 +214,8 @@ export const ProfilePage = () => {
           name: name.trim(),
           fullName: fullName.trim(),
           description: description.trim() || null,
-          contactEmail: contactEmail.trim() || null,
-          aiStyleGuidance: aiStyleGuidance.trim() || null,
+          contactEmail: contactEmail.trim(),
+          aiStyleGuidance: aiStyleGuidance.trim(),
           profileData: {
             ...profileData,
             phone: phones[0] ?? null,

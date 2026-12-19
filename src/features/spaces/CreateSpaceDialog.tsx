@@ -77,7 +77,7 @@ export const CreateSpaceDialog = ({
           name: name.trim(),
           fullName: fullName.trim(),
           headline: headline.trim() || null,
-          contactEmail: contactEmail.trim() || null,
+          contactEmail: contactEmail.trim(),
           description: description.trim() || null,
           aiStyleGuidance: aiStyleGuidance.trim() || null,
         },

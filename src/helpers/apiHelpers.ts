@@ -125,6 +125,12 @@ export const extractErrorMessage = (
   if (typeof error === "string") return error;
   if (typeof error === "object") {
     const obj = error as Record<string, unknown>;
+    if (obj.errors && typeof obj.errors === "object") {
+      const messages = Object.values(obj.errors as Record<string, unknown>)
+        .flatMap((v) => (Array.isArray(v) ? v : [v]))
+        .filter((v): v is string => typeof v === "string" && v.trim().length > 0);
+      if (messages.length > 0) return messages.join(" ");
+    }
     if (typeof obj.detail === "string" && obj.detail.trim()) return obj.detail;
     if (typeof obj.message === "string" && obj.message.trim())
       return obj.message;

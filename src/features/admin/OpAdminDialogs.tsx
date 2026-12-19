@@ -572,15 +572,15 @@ export const AppConfigDialog = ({ open, onClose }: OpDialogProps) => {
         body: {
           slot,
           provider: cfg.provider,
-          baseUrl: cfg.baseUrl,
-          model: cfg.model,
+          baseUrl: cfg.baseUrl ?? "",
+          model: cfg.model ?? "",
           wireFormat: cfg.wireFormat,
-          executablePath: cfg.executablePath,
-          effort: cfg.effort,
-          agent: cfg.agent,
-          timeoutSeconds: cfg.timeoutSeconds,
-          temperature: cfg.temperature,
-          maxTokens: cfg.maxTokens,
+          executablePath: cfg.executablePath ?? "",
+          effort: cfg.effort ?? "",
+          agent: cfg.agent ?? "",
+          timeoutSeconds: cfg.timeoutSeconds ?? 120,
+          temperature: cfg.temperature ?? 0.2,
+          maxTokens: cfg.maxTokens ?? 4096,
         },
       });
       setTestingSlot(null);
