@@ -6,7 +6,7 @@
 
 **HireMe! Mobile** is a mobile-first Progressive Web App (PWA) for **iOS** and **Android** built with **React 19 + TypeScript + Vite + Material UI v9**. It connects directly to any existing self-hosted [HireMe-Backend](https://github.com/HireMeOrganisation/HireMe-Backend) instance — with zero App Store review, zero Apple Developer Program fees, and zero native SDK dependencies.
 
-**Hosted app:** [https://hiremeorganisation.github.io/HireMe-Mobile/](https://hiremeorganisation.github.io/HireMe-Mobile/) — open it on your phone to install. It is linked from the [HireMe! landing page](https://hiremeorganisation.github.io/) and the Home page of the [web app](https://github.com/HireMeOrganisation/HireMe-Frontend).
+**Hosted app:** [https://mobile.hireme.anims.club/](https://mobile.hireme.anims.club/) — open it on your phone to install. The GitHub Pages deployment at [https://hiremeorganisation.github.io/HireMe-Mobile/](https://hiremeorganisation.github.io/HireMe-Mobile/) serves the same PWA. It is linked from the [HireMe! landing page](https://hiremeorganisation.github.io/) and the Home page of the [web app](https://github.com/HireMeOrganisation/HireMe-Frontend).
 
 ---
 
@@ -27,13 +27,13 @@
 ## Installing on Your Phone (No App Store Needed)
 
 ### iPhone / iPad (iOS Safari)
-1. Open [HireMe! Mobile](https://hiremeorganisation.github.io/HireMe-Mobile/) in **Safari**.
+1. Open [HireMe! Mobile](https://mobile.hireme.anims.club/) in **Safari**.
 2. Tap the **Share** button at the bottom of Safari.
 3. Tap **Add to Home Screen** → **Add**.
 4. Launch **HireMe!** from your Home Screen in standalone full-screen mode.
 
 ### Android (Chrome / Edge / Brave)
-1. Open [HireMe! Mobile](https://hiremeorganisation.github.io/HireMe-Mobile/) in **Chrome** (or Edge/Brave).
+1. Open [HireMe! Mobile](https://mobile.hireme.anims.club/) in **Chrome** (or Edge/Brave).
 2. Tap **Install App** inside **More → Install on Phone** (or open the browser menu `⋮` → **Install app**).
 3. Once installed, you can share job URLs directly from LinkedIn, Indeed, or your browser into **HireMe!** via Android's Share Sheet.
 
@@ -43,8 +43,8 @@
 
 HireMe! Mobile works out of the box with existing `HireMe-Backend` instances without backend changes:
 
-- **CORS (`AllowedOrigins`):** Default `HireMe` Docker/Compose deployments leave `AllowedOrigins` unset, which allows requests from any origin. If your instance explicitly restricts `AllowedOrigins` in `appsettings.Production.json`, add your hosted mobile PWA origin (e.g. `https://hiremeorganisation.github.io`) to `AllowedOrigins`.
-- **HTTPS:** When HireMe! Mobile is served over HTTPS (e.g. GitHub Pages), browsers require your backend instance to also use HTTPS (such as HireMe's built-in Caddy `tls` profile or a reverse proxy).
+- **CORS (`AllowedOrigins`):** Default `HireMe` Docker/Compose deployments leave `AllowedOrigins` unset, which allows requests from any origin. If your instance explicitly restricts `AllowedOrigins` in `appsettings.Production.json`, add your hosted mobile PWA origin (e.g. `https://mobile.hireme.anims.club`, or `https://hiremeorganisation.github.io` for the GitHub Pages deployment) to `AllowedOrigins`.
+- **HTTPS:** When HireMe! Mobile is served over HTTPS (e.g. `https://mobile.hireme.anims.club`), browsers require your backend instance to also use HTTPS (such as HireMe's built-in Caddy `tls` profile or a reverse proxy).
 - **Cloudflare Turnstile:** Login never requires Turnstile. If your instance enables Turnstile for registration or password resets, HireMe! Mobile opens your server's own page so Turnstile validates against your registered domain.
 
 ---
@@ -73,7 +73,7 @@ To pre-configure a default backend API URL on first launch (users can still swit
 VITE_DEFAULT_SERVER_URL=https://hireme.anims.club npm run build
 ```
 
-A GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) automatically builds and publishes the PWA to **GitHub Pages** on pushes to `master`, at [https://hiremeorganisation.github.io/HireMe-Mobile/](https://hiremeorganisation.github.io/HireMe-Mobile/). For a fork, enable **Pages** with **Source: GitHub Actions** in the repository settings; the optional `VITE_DEFAULT_SERVER_URL` and `VITE_DEFAULT_SERVER_LABEL` repository variables pre-configure a default instance.
+The production PWA is hosted at [https://mobile.hireme.anims.club/](https://mobile.hireme.anims.club/). A GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) also builds and publishes the PWA to **GitHub Pages** on pushes to `master`, at [https://hiremeorganisation.github.io/HireMe-Mobile/](https://hiremeorganisation.github.io/HireMe-Mobile/). For a fork, enable **Pages** with **Source: GitHub Actions** in the repository settings; the optional `VITE_DEFAULT_SERVER_URL` and `VITE_DEFAULT_SERVER_LABEL` repository variables pre-configure a default instance.
 
 ### Regenerating the Typed API Client
 
